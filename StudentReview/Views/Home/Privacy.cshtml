@@ -1,0 +1,35 @@
+﻿@{
+    ViewData["Title"] = "Privacy Policy";
+}
+
+<div class="card p-5 shadow-sm bg-white">
+    <h2 class="fw-bold mb-4"><i class="bi bi-shield-lock-fill text-primary me-2"></i>Privacy Policy</h2>
+    <p class="text-muted">Effective Date: @DateTime.UtcNow.ToString("MMMM dd, yyyy")</p>
+
+    <hr class="mb-4" />
+
+    <h5 class="fw-bold text-dark">1. Data Collection</h5>
+    <p>
+        The StudentReview platform collects minimal Personally Identifiable Information (PII) required for academic evaluation. This includes student names, roll numbers, class groups, and academic performance metrics (marks/grades). We do not collect non-essential personal information such as home addresses or financial data.
+    </p>
+
+    <h5 class="fw-bold text-dark mt-4">2. How We Use Data</h5>
+    <p>
+        Collected data is solely utilized to process academic results, calculate relative class rankings, and generate automated AI-driven academic remarks. All operations, including AI inference, are performed locally within the secure school network using integrated LLM models, ensuring that student data never leaves the premises.
+    </p>
+
+    <h5 class="fw-bold text-dark mt-4">3. Data Protection & Security</h5>
+    <p>
+        We apply industry-standard security protocols to protect academic records from unauthorized access, alteration, or disclosure. Direct database access is strictly restricted, and all API interactions strictly follow principle of least privilege.
+    </p>
+
+    <h5 class="fw-bold text-dark mt-4">4. Data Retention</h5>
+    <p>
+        Academic records are retained as legally mandated by educational oversight boards. Results and remarks are archived post-graduation but can be requested for deletion by authorized guardians, subject to institutional compliance rules.
+    </p>
+
+    <div class="bg-light p-4 rounded mt-5 border">
+        <h6 class="fw-bold"><i class="bi bi-envelope-fill me-2"></i>Contact the Administrator</h6>
+        <p class="mb-0 small text-muted">If you have any questions regarding your data privacy, please contact the network administration team at <a href="mailto:privacy@studentreview.local">privacy@studentreview.local</a>.</p>
+    </div>
+</div>

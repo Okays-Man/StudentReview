@@ -1,0 +1,71 @@
+﻿@model StudentReview.ViewModels.EditResultViewModel
+@{
+    ViewData["Title"] = "Edit Result Marks";
+}
+
+<div class="mb-4">
+    <a asp-action="Index" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left me-1"></i>Cancel Editing</a>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card p-4 p-md-5 bg-white shadow-sm">
+            <div class="text-center mb-4">
+                <i class="bi bi-pencil-square text-primary" style="font-size: 2.5rem;"></i>
+                <h3 class="fw-bold mt-2">Edit Marks for @Model.StudentName</h3>
+                <p class="text-muted">Modified marks trigger a single consolidated academic analysis update.</p>
+            </div>
+
+            <form asp-action="Edit" method="post">
+                <input type="hidden" asp-for="Id" />
+                <input type="hidden" asp-for="StudentName" /> 
+                @Html.AntiForgeryToken()
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="row g-3 mb-4">
+                    <div class="col-md-6">
+                        <label asp-for="TermId" class="form-label fw-bold">Academic Term</label>
+                        <select asp-for="TermId" class="form-select" asp-items="Model.AvailableTerms">
+                            <option value="">-- Select Term --</option>
+                        </select>
+                        <span asp-validation-for="TermId" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="ExamType" class="form-label fw-bold">Exam Type</label>
+                        <select asp-for="ExamType" asp-items="Html.GetEnumSelectList<StudentReview.Models.Enums.ExamType>()" class="form-select"></select>
+                    </div>
+                </div>
+
+                <h5 class="fw-bold mb-3 border-bottom pb-2 text-primary"><i class="bi bi-card-checklist me-2"></i>Subject Marks Adjustments</h5>
+
+                @for (int i = 0; i < Model.SubjectEntries.Count; i++)
+                {
+                    <div class="row align-items-center mb-3">
+                        <input type="hidden" asp-for="SubjectEntries[i].SubjectId" />
+                        <input type="hidden" asp-for="SubjectEntries[i].SubjectName" />
+                        <input type="hidden" asp-for="SubjectEntries[i].FullMarks" />
+
+                        <div class="col-md-6">
+                            <label class="form-label m-0 fw-semibold">@Model.SubjectEntries[i].SubjectName</label>
+                            <small class="text-muted d-block">Full Marks: @Model.SubjectEntries[i].FullMarks.ToString("F0")</small>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="input-group">
+                                <input asp-for="SubjectEntries[i].MarksObtained" type="number" step="any" class="form-control text-end" required />
+                                <span class="input-group-text">/ @Model.SubjectEntries[i].FullMarks.ToString("F0")</span>
+                            </div>
+                            <span asp-validation-for="SubjectEntries[i].MarksObtained" class="text-danger small"></span>
+                        </div>
+                    </div>
+                }
+
+                <div class="d-grid gap-2 mt-5">
+                    <button type="submit" class="btn btn-primary btn-lg rounded-pill"><i class="bi bi-cpu-fill me-2"></i>Update & Verify Marks</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
